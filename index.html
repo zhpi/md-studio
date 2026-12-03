@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MD Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c9aff'/%3E%3Cpath d='M16 44V21h5l6 9 6-9h5v23h-5V30l-6 8-6-8v14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css?v=1.6.0">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="menubar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="4" fill="currentColor" opacity=".16"/><path d="M6.2 17V8.2h1.9l2.4 3.4 2.4-3.4h1.9V17h-1.9v-4.7l-2.4 3.2-2.4-3.2V17H6.2Z" fill="currentColor"/><path d="M16.6 8.4h1.9v4.5h1.9l-2.85 3.6-2.85-3.6h1.9V8.4Z" fill="currentColor" opacity=".75"/></svg>
+      <span class="brand-name">MD&nbsp;Studio</span>
+    </div>
+
+    <nav class="menus" id="menus">
+      <div class="menu">
+        <button class="menu-btn" type="button">File</button>
+        <div class="dropdown">
+          <button class="mi" data-act="new"><span>New</span><kbd>Ctrl N</kbd></button>
+          <button class="mi" data-act="open"><span>Open…</span><kbd>Ctrl O</kbd></button>
+          <div class="sep"></div>
+          <button class="mi" data-act="save"><span>Save</span><kbd>Ctrl S</kbd></button>
+          <button class="mi" data-act="saveAs"><span>Save As…</span><kbd>Ctrl Shift S</kbd></button>
+          <button class="mi" data-act="closeTab"><span>Close Tab</span></button>
+          <div class="sep"></div>
+          <button class="mi" data-act="export"><span>Export HTML…</span><kbd>Ctrl Shift E</kbd></button>
+          <button class="mi" data-act="print"><span>Print / Save as PDF</span><kbd>Ctrl P</kbd></button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" type="button">View</button>
+        <div class="dropdown">
+          <button class="mi" data-act="mode-preview"><span>Preview</span><kbd>Ctrl 1</kbd></button>
+          <button class="mi" data-act="mode-source"><span>Source</span><kbd>Ctrl 2</kbd></button>
+          <button class="mi" data-act="mode-split"><span>Split</span><kbd>Ctrl 3</kbd></button>
+          <div class="sep"></div>
+          <button class="mi" data-act="toggleSidebar"><span>Outline</span><kbd>Ctrl B</kbd></button>
+          <button class="mi" data-act="focus"><span>Focus Mode</span><kbd>F9</kbd></button>
+          <button class="mi" data-act="readonly"><span>Reading Mode</span><kbd>Ctrl E</kbd></button>
+          <div class="sep"></div>
+          <button class="mi" data-act="theme"><span>Dark / Light</span><kbd>Ctrl Shift L</kbd></button>
+          <button class="mi" data-act="fontUp"><span>Zoom In</span><kbd>Ctrl +</kbd></button>
+          <button class="mi" data-act="fontDown"><span>Zoom Out</span><kbd>Ctrl -</kbd></button>
+          <button class="mi" data-act="fontReset"><span>Actual Size</span><kbd>Ctrl 0</kbd></button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" type="button">Help</button>
+        <div class="dropdown">
+          <button class="mi" data-act="help-guide"><span>User Guide</span><kbd>F1</kbd></button>
+          <button class="mi" data-act="help-markdown"><span>Markdown Syntax</span><kbd>F2</kbd></button>
+          <button class="mi" data-act="help-math"><span>LaTeX Math</span><kbd>F3</kbd></button>
+          <button class="mi" data-act="help-keys"><span>Keyboard Shortcuts</span></button>
+          <div class="sep"></div>
+          <button class="mi" data-act="help-about"><span>About MD Studio</span></button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="modeswitch" id="modeswitch">
+      <button type="button" data-mode="preview" class="on" title="Rendered preview (Ctrl+1)">Preview</button>
+      <button type="button" data-mode="source" title="Markdown source (Ctrl+2)">Source</button>
+      <button type="button" data-mode="split" title="Source and preview (Ctrl+3)">Split</button>
+    </div>
+
+    <div class="tools">
+      <button class="tool-btn" id="btnOpen" type="button" title="Open a Markdown file (Ctrl+O)">Open</button>
+      <button class="tool-btn primary" id="btnSave" type="button" title="Save (Ctrl+S)">Save</button>
+      <button class="tool-btn icon" id="btnText" type="button" title="Text size">
+        <span class="aa">Aa</span>
+      </button>
+      <button class="tool-btn icon" id="btnTheme" type="button" title="Dark / light theme">
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="popover" id="textPop" hidden>
+        <div class="pop-title">Text size</div>
+        <div class="pop-row">
+          <button class="pop-btn" type="button" data-size="-1" title="Smaller">A−</button>
+          <input class="pop-range" id="sizeRange" type="range" min="13" max="22" step="1" value="16" aria-label="Text size">
+          <button class="pop-btn" type="button" data-size="1" title="Larger">A+</button>
+        </div>
+        <div class="pop-row pop-foot">
+          <span class="pop-val" id="sizeVal">16 px</span>
+          <button class="pop-reset" id="sizeReset" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabbar">
+    <div class="tabs" id="tabs"></div>
+    <button class="tab-new" id="btnNewTab" type="button" title="New document (Ctrl+N)">+</button>
+  </div>
+
+  <div class="workarea">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span class="sidebar-title">Outline</span>
+        <span class="toc-count" id="tocCount"></span>
+      </div>
+      <nav class="toc" id="toc"></nav>
+      <div class="sidebar-foot" id="sidebarFoot"></div>
+    </aside>
+
+    <div class="splitter" id="splitter" title="Drag to resize"></div>
+
+    <div class="stage preview" id="stage">
+      <section class="pane-source" id="paneSource">
+        <div class="pane-head">
+          <span>Markdown Source</span>
+          <span class="pos" id="srcPos">Ln 1, Col 1</span>
+        </div>
+        <div class="src-body">
+          <pre class="src-hl" id="srcHl" aria-hidden="true"><code class="src-hl-in" id="srcHlIn"></code></pre>
+          <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="# Start typing Markdown…"></textarea>
+        </div>
+      </section>
+
+      <main class="viewer" id="scroller">
+        <div class="doc-wrap">
+          <article class="doc" id="doc"></article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="statusbar">
+    <div class="status-left">
+      <span class="dot" id="dirtyDot"></span>
+      <span class="status-file" id="fileName">Untitled.md</span>
+      <span class="status-hint" id="statusHint">Click any text to edit it in place</span>
+    </div>
+    <div class="status-right">
+      <span id="statWords">0 words</span>
+      <span id="statLines">0 lines</span>
+      <span id="statMode">Editable</span>
+    </div>
+  </footer>
+
+</div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head">
+      <h2 id="modalTitle">Help</h2>
+      <button class="modal-x" id="modalClose" type="button" aria-label="Close">✕</button>
+    </header>
+    <div class="modal-tabs" id="modalTabs">
+      <button type="button" data-tab="guide">User Guide</button>
+      <button type="button" data-tab="markdown">Markdown</button>
+      <button type="button" data-tab="math">LaTeX Math</button>
+      <button type="button" data-tab="keys">Shortcuts</button>
+      <button type="button" data-tab="about">About</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain" hidden>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true,
+    tags: 'none',
+    /* the offline bundle cannot fetch extra extension files at runtime:
+       drop autoload so an unsupported macro only spoils its own formula
+       instead of rejecting the whole typeset pass */
+    packages: { '[-]': ['autoload'] }
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  startup: { typeset: false }
+};
+</script>
+<script src="vendor/marked.min.js?v=1.6.0"></script>
+<script src="vendor/tex-svg.js?v=1.6.0"></script>
+<script src="assets/highlight.js?v=1.6.0"></script>
+<script src="assets/help.js?v=1.6.0"></script>
+<script>/* pending.js is written by the launcher on every open and is gitignored,
+   so a fresh clone will not have it. Keep the global defined anyway. */
+window.__MD_OPEN__ = null;</script>
+<script src="pending.js" onerror="void 0"></script>
+<script src="assets/app.js?v=1.6.0"></script>
+</body>
+</html>
